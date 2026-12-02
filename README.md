@@ -4,37 +4,41 @@
 
 # Sell Sunscreen to a Vampire
 
-Entry for the make.fun bounty
-[`u-azazex-sell-sunscreen-to-a-vampire-77171bae`](https://make.fun/bounty/u-azazex-sell-sunscreen-to-a-vampire-77171bae).
+Entry for the make.fun competition "Sell Sunscreen to a Vampire"
+(`u-azazex-sell-sunscreen-to-a-vampire-77171bae`), a one-liner text entry.
 
-## What it does
+## The entry
 
-`main.py` (Python 3.13, standard library only) writes a single original
-one-line sales pitch to `entry.txt` in the output directory given by
-`MAKEFUN_OUTPUT_DIR` (default `/output`).
+> Four centuries of exes couldn't kill you, but brunch at noon still can — this sunscreen lets a vampire order the eggs, sit in the sun, and live to pay the bill.
 
-The pitch (160 characters):
+The angle: a vampire who has survived four hundred years of danger is
+still done in by the most ordinary daylight hazard — a sunny brunch.
+The sunscreen turns that everyday risk into a purchase the vampire
+actually wants: order the eggs, sit in the sun, and live to pay the bill.
 
-> Four centuries of exes couldn't kill you, but brunch at noon still
-> can — this sunscreen lets a vampire order the eggs, sit in the sun,
-> and live to pay the bill.
+## How it works
 
-The angle is deliberately not the standard coffin, mirror or garlic
-joke: the vampire's problem is the most ordinary daytime ritual —
-brunch at noon — and the sunscreen is sold as the thing that lets him
-sit in the sun and live to pay the bill.
+`main.py` is a small, deterministic Python 3 program using only the
+standard library. It writes the entry text to `entry.txt` in the output
+directory — `MAKEFUN_OUTPUT_DIR` when that environment variable is set,
+otherwise `/output`, as the competition rules specify. The file is
+written directly (no temporary file) with mode `0o644`, and the text is
+validated first against the competition gate: 1 to 199 characters, not
+only whitespace.
 
-The file is written directly with `open()` and made world-readable
-(`0o644`). After writing, `main.py` re-reads the file and verifies the
-competition gate: UTF-8 text, 1–199 characters, not only whitespace,
-a single line.
-
-## Run
+## How to run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/output python3 main.py
+python3 main.py
+```
+
+This writes `entry.txt` to the output directory. To write to a different
+directory instead, set `MAKEFUN_OUTPUT_DIR`:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 ```
 
 ## License
 
-MIT — see LICENSE.
+MIT — see `LICENSE`.
